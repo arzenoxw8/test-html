@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello from Likha</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d0e12; color: #a5a7b0; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(420px, 100% - 48px); padding: 32px; box-sizing: border-box; background: #17181d; border: 1px solid #26282f; border-radius: 16px; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; color: #f5b700; }
+    p { margin: 0 0 24px; }
+    time { display: block; margin-bottom: 24px; font-size: 40px; font-weight: 700; color: #f4f4f5; font-variant-numeric: tabular-nums; }
+    button { padding: 10px 18px; border: 0; border-radius: 8px; background: #f5b700; color: #17181d; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #ffc933; }
+    button:focus-visible { outline: 2px solid #f4f4f5; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>It works!</h1>
+    <p>This page is running on my own Likha server.</p>
+    <time id="clock"></time>
+    <button id="button" type="button">Click me</button>
+  </main>
+  <script>
+    const clock = document.getElementById("clock");
+    const button = document.getElementById("button");
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString(); };
+    let clicks = 0;
+    tick();
+    setInterval(tick, 1000);
+    button.addEventListener("click", () => {
+      clicks += 1;
+      button.textContent = clicks === 1 ? "Clicked once" : `Clicked ${clicks} times`;
+    });
+  </script>
+</body>
+</html>
